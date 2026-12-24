@@ -2,16 +2,19 @@
 <html lang="si">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Merry Christmas Methu 💙</title>
 <meta name="description" content="Manu ගෙන් Methu ට, ආදරෙන් Merry Christmas 💙">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { min-height:100%; }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent;
+      -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+      -webkit-touch-callout:none; }
+  img, svg, canvas { max-width:100%; }
+  html,body { min-height:100%; width:100%; max-width:100%; overflow-x:hidden; overscroll-behavior-x:none; }
   body {
     font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans Sinhala", sans-serif;
     background: radial-gradient(1200px 700px at 50% -10%, #1d4ed8 0%, #0b2a6b 45%, #04163d 100%);
-    color:#eaf4ff; overflow-x:hidden; min-height:100vh; position:relative;
+    color:#eaf4ff; overflow-x:hidden; min-height:100vh; min-height:100dvh; position:relative; touch-action:pan-y; -webkit-text-size-adjust:100%; text-size-adjust:100%;
   }
   #snow { position:fixed; inset:0; pointer-events:none; z-index:3; }
   .stars { position:fixed; inset:0; z-index:0; overflow:hidden; }
@@ -24,7 +27,7 @@
     z-index:1; animation:moonGlow 4s ease-in-out infinite alternate;
   }
   @keyframes moonGlow { from { box-shadow:0 0 35px 10px rgba(147,197,253,.45);} to { box-shadow:0 0 60px 20px rgba(147,197,253,.75);} }
-  .wrap { position:relative; z-index:2; max-width:860px; margin:0 auto; padding:56px 20px 90px; text-align:center; }
+  .wrap { position:relative; z-index:2; width:100%; max-width:860px; margin:0 auto; padding:56px 20px 90px; text-align:center; overflow-x:hidden; }
   .small { letter-spacing:.35em; text-transform:uppercase; font-size:13px; color:#93c5fd; animation:fadeDown 1.2s ease both; }
   h1 {
     font-size:clamp(42px, 9vw, 84px); line-height:1.08; margin:14px 0 6px; font-weight:800;
@@ -86,7 +89,20 @@
     from { transform:translate(0,0) scale(.6); opacity:1; }
     to { transform:translate(var(--x), var(--y)) scale(1.25); opacity:0; }
   }
-  @media (max-width:520px) { .moon { width:52px; height:52px; top:20px; right:20px; } .wrap { padding-top:44px; } }
+  @media (max-width:520px) {
+    .moon { width:52px; height:52px; top:20px; right:16px; }
+    .wrap { padding:44px 16px 70px; }
+    .small { letter-spacing:.22em; font-size:11px; }
+    h1 { font-size:clamp(38px,12vw,54px); overflow-wrap:break-word; }
+    .name { font-size:clamp(28px,9vw,40px); }
+    .sub { font-size:16px; }
+    .sub br { display:none; }
+    .tree-zone { width:min(330px,92vw); }
+    .ground { width:96vw; }
+    .gift-btn { width:min(320px,92vw); padding:15px 20px; font-size:17px; }
+    .letter, .letter.open { padding:22px 18px 20px; border-radius:20px; }
+    .from { font-size:13px; line-height:1.7; }
+  }
 </style>
 </head>
 <body>
@@ -231,6 +247,18 @@
     }
     if (open) setTimeout(() => letter.scrollIntoView({behavior:'smooth', block:'center'}), 250);
   });
+
+  // Block pinch / double-tap zoom and long-press select
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  document.addEventListener('gesturechange', e => e.preventDefault());
+  document.addEventListener('dblclick', e => e.preventDefault(), {passive:false});
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', e => {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 320) e.preventDefault();
+    lastTouchEnd = now;
+  }, {passive:false});
 </script>
 </body>
 </html>
