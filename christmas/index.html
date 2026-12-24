@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas Methu 💙</title>
+<meta name="description" content="Manu ගෙන් Methu ට, ආදරෙන් Merry Christmas 💙">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { min-height:100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans Sinhala", sans-serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #1d4ed8 0%, #0b2a6b 45%, #04163d 100%);
+    color:#eaf4ff; overflow-x:hidden; min-height:100vh; position:relative;
+  }
+  #snow { position:fixed; inset:0; pointer-events:none; z-index:3; }
+  .stars { position:fixed; inset:0; z-index:0; overflow:hidden; }
+  .star { position:absolute; background:#fff; border-radius:50%; opacity:.8; animation:twinkle 2.6s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity:.15; transform:scale(.7);} to { opacity:1; transform:scale(1.25);} }
+  .moon {
+    position:fixed; top:34px; right:34px; width:74px; height:74px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #ffffff, #cfe6ff 60%, #9fc6ff);
+    box-shadow:0 0 45px 14px rgba(147,197,253,.55), 0 0 110px 40px rgba(59,130,246,.35);
+    z-index:1; animation:moonGlow 4s ease-in-out infinite alternate;
+  }
+  @keyframes moonGlow { from { box-shadow:0 0 35px 10px rgba(147,197,253,.45);} to { box-shadow:0 0 60px 20px rgba(147,197,253,.75);} }
+  .wrap { position:relative; z-index:2; max-width:860px; margin:0 auto; padding:56px 20px 90px; text-align:center; }
+  .small { letter-spacing:.35em; text-transform:uppercase; font-size:13px; color:#93c5fd; animation:fadeDown 1.2s ease both; }
+  h1 {
+    font-size:clamp(42px, 9vw, 84px); line-height:1.08; margin:14px 0 6px; font-weight:800;
+    background:linear-gradient(180deg,#ffffff, #bfdbfe 55%, #60a5fa);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 6px 22px rgba(59,130,246,.55));
+    animation:fadeDown 1.2s .15s ease both;
+  }
+  .name { font-size:clamp(30px,7vw,54px); font-weight:800; color:#fff; text-shadow:0 0 24px rgba(96,165,250,.95), 0 0 60px rgba(37,99,235,.8); animation:fadeDown 1.2s .3s ease both; }
+  .sub { margin:16px auto 0; max-width:560px; font-size:clamp(16px,4vw,20px); line-height:1.7; color:#dbeafe; animation:fadeDown 1.2s .45s ease both; }
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-18px);} to { opacity:1; transform:none;} }
+
+  .tree-zone { position:relative; width:min(360px,86vw); margin:34px auto 8px; animation:fadeUp 1.4s .5s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(26px);} to { opacity:1; transform:none;} }
+  .tree { width:100%; display:block; filter:drop-shadow(0 18px 34px rgba(2,20,60,.65)); }
+  .bulb { animation:bulb 1.15s ease-in-out infinite alternate; }
+  @keyframes bulb { from { opacity:.35; } to { opacity:1; } }
+  .ground {
+    height:56px; margin:-14px auto 0; width:min(520px,94vw); border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(219,234,254,.95), rgba(147,197,253,.35) 55%, transparent 72%);
+    filter:blur(2px);
+  }
+  .gift-btn {
+    margin-top:26px; border:none; cursor:pointer; font:inherit; font-weight:700; font-size:18px;
+    color:#082f6b; background:linear-gradient(180deg,#ffffff,#bfdbfe);
+    padding:15px 34px; border-radius:999px; box-shadow:0 12px 34px rgba(37,99,235,.55), inset 0 1px 0 #fff;
+    transition:transform .2s ease, box-shadow .2s ease; animation:pulse 2s ease-in-out infinite;
+  }
+  .gift-btn:hover { transform:translateY(-2px) scale(1.03); }
+  .gift-btn:active { transform:scale(.97); }
+  @keyframes pulse { 0%,100% { box-shadow:0 12px 34px rgba(37,99,235,.5);} 50% { box-shadow:0 12px 44px rgba(96,165,250,.9);} }
+
+  .letter {
+    max-width:620px; margin:30px auto 0; text-align:left; line-height:1.9; font-size:clamp(16px,4.2vw,19px);
+    background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(147,197,253,.10));
+    border:1px solid rgba(191,219,254,.45); border-radius:24px; padding:28px 28px 24px;
+    backdrop-filter:blur(10px); box-shadow:0 24px 60px rgba(2,20,60,.5);
+    opacity:0; transform:translateY(24px) scale(.98); pointer-events:none; height:0; overflow:hidden; margin-top:0; padding-top:0; padding-bottom:0;
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .letter.open { opacity:1; transform:none; pointer-events:auto; height:auto; margin-top:30px; padding:28px 28px 24px; }
+  .letter .sign { margin-top:18px; text-align:right; font-weight:700; color:#bfdbfe; }
+  .from { margin-top:34px; font-size:15px; color:#93c5fd; letter-spacing:.06em; }
+  .from b { color:#fff; }
+  .heart {
+    position:fixed; bottom:-40px; z-index:2; pointer-events:none; color:#7dd3fc;
+    text-shadow:0 0 14px rgba(125,211,252,.9); animation:rise linear forwards;
+  }
+  @keyframes rise {
+    0% { transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10% { opacity:1; }
+    100% { transform:translateY(-112vh) translateX(var(--drift)) rotate(24deg); opacity:0; }
+  }
+  .burst {
+    position:fixed; z-index:4; pointer-events:none; color:#bae6fd; font-size:20px;
+    text-shadow:0 0 12px rgba(125,211,252,1); animation:burst 1.15s ease-out forwards;
+  }
+  @keyframes burst {
+    from { transform:translate(0,0) scale(.6); opacity:1; }
+    to { transform:translate(var(--x), var(--y)) scale(1.25); opacity:0; }
+  }
+  @media (max-width:520px) { .moon { width:52px; height:52px; top:20px; right:20px; } .wrap { padding-top:44px; } }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="moon"></div>
+<canvas id="snow"></canvas>
+
+<main class="wrap">
+  <div class="small">✦ Merry Christmas ✦</div>
+  <h1>සුබ නත්තලක්</h1>
+  <div class="name">Methu 💙</div>
+  <p class="sub">ඔයා ආසම නිල් පාටින්, හිම වැටෙන නත්තල් රෑක,<br>මේ පුංචි තෑග්ග ඔයාටමයි.</p>
+
+  <div class="tree-zone" aria-hidden="true">
+    <svg class="tree" viewBox="0 0 360 430" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2563eb"/><stop offset=".55" stop-color="#1e40af"/><stop offset="1" stop-color="#172f7a"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".45" r=".55">
+          <stop offset="0" stop-color="#93c5fd" stop-opacity=".55"/><stop offset="1" stop-color="#93c5fd" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="180" cy="215" r="175" fill="url(#glow)"/>
+      <polygon points="180,18 196,52 233,54 204,76 214,112 180,90 146,112 156,76 127,54 164,52" fill="#fde68a"/>
+      <path d="M180 70 L238 168 L122 168 Z" fill="url(#leaf)"/>
+      <path d="M180 128 L262 244 L98 244 Z" fill="url(#leaf)"/>
+      <path d="M180 196 L292 332 L68 332 Z" fill="url(#leaf)"/>
+      <rect x="164" y="332" width="32" height="42" rx="6" fill="#5b3a1e"/>
+      <path d="M138 132 Q180 158 222 132" stroke="#bae6fd" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M118 210 Q180 242 242 210" stroke="#bae6fd" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M94 292 Q180 330 266 292" stroke="#bae6fd" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g id="bulbs"></g>
+      <g font-size="22">
+        <text x="52" y="392">🎁</text><text x="282" y="392">🎁</text><text x="92" y="404">🧦</text><text x="240" y="404">🧦</text>
+      </g>
+    </svg>
+    <div class="ground"></div>
+  </div>
+
+  <button class="gift-btn" id="openBtn">🎁 තෑග්ග අරින්න</button>
+
+  <section class="letter" id="letter">
+    <p>මගේ ආදරණීය <b>Methu</b>,</p>
+    <p>මේ නත්තලේ මට ඕනි වුණේ ඔයාට තෑග්ගක් විතරක් නෙවෙයි, ඔයාගේ හිනාව බලන්න පුළුවන් පුංචි මොහොතක් හදන්න. හිම කොච්චර වැටුණත්, තරු කොච්චර දිලිසුණත්, මගේ ලෝකේ ලස්සනම එළිය ඔයායි. 💙</p>
+    <p>ඔයා ආසම නිල් පාට වගේම, මගේ ආදරෙත් හැමදාම සන්සුන්ව, ගැඹුරුව, ඔයා ළඟම තියෙනවා. සුබ නත්තලක් මගේ Methu, හැමදාම සතුටින් ඉන්න. 🎄✨</p>
+    <p class="sign">ආදරෙන්,<br>Manu 💙</p>
+  </section>
+
+  <p class="from">From <b>Manu</b> · To <b>Methu</b> · Merry Christmas 🎄💙</p>
+</main>
+
+<script>
+  // Stars
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 130; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    const size = Math.random() * 2.4 + 1;
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 2.6) + 's';
+    stars.appendChild(s);
+  }
+
+  // Tree bulbs
+  const bulbs = document.getElementById('bulbs');
+  const colors = ['#ffffff','#7dd3fc','#38bdf8','#fde68a','#f9a8d4','#93c5fd'];
+  const spots = [[180,118],[152,150],[208,150],[132,214],[180,196],[228,214],[108,292],[152,272],[208,272],[252,292],[180,316],[84,322],[276,322]];
+  spots.forEach(([x,y], i) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 8);
+    c.setAttribute('fill', colors[i % colors.length]);
+    c.setAttribute('class','bulb');
+    c.style.animationDelay = (i * 0.13) + 's';
+    c.style.filter = 'drop-shadow(0 0 7px ' + colors[i % colors.length] + ')';
+    bulbs.appendChild(c);
+  });
+
+  // Snow
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let flakes = [];
+  function resize() {
+    canvas.width = innerWidth; canvas.height = innerHeight;
+    const count = Math.min(190, Math.floor(innerWidth / 7));
+    flakes = Array.from({length: count}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 3.1 + 0.8,
+      speed: Math.random() * 1.15 + 0.45,
+      drift: Math.random() * 1.1 - 0.55,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+  addEventListener('resize', resize); resize();
+  (function snow(t) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(255,255,255,.92)';
+    for (const f of flakes) {
+      f.y += f.speed;
+      f.x += f.drift + Math.sin(t / 900 + f.phase) * 0.35;
+      if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
+      if (f.x < -6) f.x = canvas.width + 6;
+      if (f.x > canvas.width + 6) f.x = -6;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(snow);
+  })(0);
+
+  // Floating hearts
+  function heart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = Math.random() < 0.72 ? '💙' : '✨';
+    h.style.left = Math.random() * 96 + 'vw';
+    h.style.fontSize = (15 + Math.random() * 20) + 'px';
+    h.style.setProperty('--drift', (Math.random() * 90 - 45) + 'px');
+    h.style.animationDuration = (7 + Math.random() * 6) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 14000);
+  }
+  setInterval(heart, 850); heart();
+
+  // Gift letter + burst
+  const btn = document.getElementById('openBtn');
+  const letter = document.getElementById('letter');
+  btn.addEventListener('click', (e) => {
+    const open = letter.classList.toggle('open');
+    btn.textContent = open ? '💙 ආදරෙයි Methu' : '🎁 තෑග්ග අරින්න';
+    for (let i = 0; i < 26; i++) {
+      const b = document.createElement('div');
+      b.className = 'burst';
+      b.textContent = ['💙','✨','❄️','⭐'][i % 4];
+      b.style.left = e.clientX + 'px'; b.style.top = e.clientY + 'px';
+      const angle = Math.random() * Math.PI * 2, dist = 70 + Math.random() * 150;
+      b.style.setProperty('--x', Math.cos(angle) * dist + 'px');
+      b.style.setProperty('--y', Math.sin(angle) * dist - 60 + 'px');
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1200);
+    }
+    if (open) setTimeout(() => letter.scrollIntoView({behavior:'smooth', block:'center'}), 250);
+  });
+</script>
+</body>
+</html>
