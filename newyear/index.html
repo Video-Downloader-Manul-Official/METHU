@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>සුබ අලුත් අවුරුද්දක් Methu 💙</title>
+<meta name="description" content="Manu ගෙන් Methu ට, ආදරෙන් සුබ අලුත් අවුරුද්දක් 💙">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%}
+  body{font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Sinhala",sans-serif;
+    background:radial-gradient(1200px 700px at 50% -10%,#1d4ed8 0%,#0b2a6b 45%,#030f2e 100%);
+    color:#eaf4ff;overflow-x:hidden;min-height:100vh;position:relative;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:3}
+  .stars{position:fixed;inset:0;z-index:0;overflow:hidden}
+  .star{position:absolute;background:#fff;border-radius:50%;opacity:.8;animation:tw 2.6s ease-in-out infinite alternate}
+  @keyframes tw{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
+  .moon{position:fixed;top:30px;right:30px;width:70px;height:70px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff,#cfe6ff 60%,#9fc6ff);
+    box-shadow:0 0 45px 14px rgba(147,197,253,.55),0 0 110px 40px rgba(59,130,246,.35);z-index:1}
+  .wrap{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:52px 20px 90px;text-align:center}
+  .small{letter-spacing:.35em;text-transform:uppercase;font-size:13px;color:#93c5fd;animation:fade 1.2s ease both}
+  h1{font-size:clamp(40px,9vw,80px);line-height:1.12;margin:14px 0 6px;font-weight:800;
+    background:linear-gradient(180deg,#fff,#bfdbfe 55%,#60a5fa);
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:fade 1.2s .15s ease both}
+  .name{font-size:clamp(26px,6vw,44px);font-weight:700;color:#dbeafe;animation:fade 1.2s .3s ease both}
+  .sub{margin:16px auto 0;max-width:560px;color:#bfdbfe;font-size:17px;line-height:1.7;animation:fade 1.2s .45s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .count{display:flex;gap:12px;justify-content:center;margin:38px auto 8px;flex-wrap:wrap}
+  .box{background:rgba(59,130,246,.14);border:1px solid rgba(147,197,253,.4);border-radius:18px;
+    min-width:76px;padding:16px 10px;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(2,12,40,.45)}
+  .num{font-size:38px;font-weight:800;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+  .lab{margin-top:8px;font-size:12px;letter-spacing:.18em;color:#93c5fd}
+  .to{color:#93c5fd;font-size:14px;margin-top:10px;letter-spacing:.1em}
+  .card{margin:42px auto 0;max-width:620px;background:rgba(8,30,80,.55);border:1px solid rgba(147,197,253,.35);
+    border-radius:24px;padding:34px 28px;text-align:left;backdrop-filter:blur(8px);box-shadow:0 18px 50px rgba(2,12,40,.5)}
+  .card h2{font-size:22px;color:#dbeafe;margin-bottom:14px}
+  .card p{color:#dbeafe;line-height:1.9;font-size:16.5px;margin-bottom:14px}
+  .sign{text-align:right;color:#93c5fd}
+  button{margin-top:36px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:0;cursor:pointer;
+    font-size:18px;font-weight:700;padding:16px 34px;border-radius:999px;
+    box-shadow:0 12px 32px rgba(37,99,235,.55);transition:transform .15s}
+  button:active{transform:scale(.96)}
+  .heart{position:fixed;z-index:4;pointer-events:none;animation:rise 3.2s ease-out forwards}
+  @keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-46vh) scale(1.25)}}
+  .foot{margin-top:48px;color:#7fb0f5;font-size:13px;letter-spacing:.08em}
+  #big{font-size:clamp(64px,18vw,150px);font-weight:900;color:#fff;text-shadow:0 0 60px rgba(96,165,250,.9);display:none}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="moon"></div>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <div class="small">✦ Happy New Year 2027 ✦</div>
+  <h1>සුබ අලුත්<br>අවුරුද්දක් වේවා!</h1>
+  <div class="name">Methu 💙</div>
+  <p class="sub">ඔයා ආසම නිල් පාටින්, තරු පිරුණු අහසක් යට,
+  අලුත් අවුරුද්දට මේ පුංචි තෑග්ග ඔයාටමයි.</p>
+
+  <div id="big">2027</div>
+  <div class="count" id="count">
+    <div class="box"><div class="num" id="h">00</div><div class="lab">පැය</div></div>
+    <div class="box"><div class="num" id="m">00</div><div class="lab">විනාඩි</div></div>
+    <div class="box"><div class="num" id="s">00</div><div class="lab">තත්පර</div></div>
+  </div>
+  <div class="to" id="to">2027 උදා වෙන්න තව ටික වෙලාවයි… ✨</div>
+
+  <div class="card">
+    <h2>මගේ ආදරණීය Methu,</h2>
+    <p>පරණ අවුරුද්දේ ලස්සනම මතක අතරේ ඔයාගේ හිනාව තමයි මට වටින්නේ.
+    අලුත් අවුරුද්දෙත් ඒ හිනාව හැමදාම ඔයාගේ මුහුණේ තියෙන්න කියලා මම ප්‍රාර්ථනා කරනවා. 💙</p>
+    <p>2027 අවුරුද්ද ඔයාට සතුට, සෞඛ්‍යය, සාර්ථකත්වය පිරුණු අවුරුද්දක් වේවා.
+    ඔයා ආසම නිල් පාට වගේම, මගේ ආදරෙත් හැමදාම සන්සුන්ව, ගැඹුරුව, ඔයා ළඟම තියෙනවා.</p>
+    <p class="sign">ආදරෙන්,<br><b>Manu 💙</b></p>
+  </div>
+
+  <button id="btn">💙 ආදරේ එවන්න</button>
+  <div class="foot">From <b>Manu</b> · To <b>Methu</b> · Happy New Year 2027 🎆💙</div>
+</div>
+<script>
+  // stars
+  const stars=document.getElementById('stars');
+  for(let i=0;i<130;i++){const d=document.createElement('div');d.className='star';
+    const sz=Math.random()*2.4+.8;d.style.width=d.style.height=sz+'px';
+    d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';
+    d.style.animationDelay=(Math.random()*2.6)+'s';stars.appendChild(d);}
+
+  // countdown to 2027-01-01 00:00 Asia/Colombo (UTC+05:30)
+  const target=Date.UTC(2026,11,31,18,30,0);
+  const pad=n=>String(n).padStart(2,'0');
+  let celebrated=false;
+  function tick(){
+    let diff=target-Date.now();
+    if(diff<=0){
+      document.getElementById('count').style.display='none';
+      document.getElementById('big').style.display='block';
+      document.getElementById('to').textContent='🎆 2027 උදා වුණා! සුබ අලුත් අවුරුද්දක් වේවා Methu 💙';
+      if(!celebrated){celebrated=true;celebrate();}
+      return;
+    }
+    const s=Math.floor(diff/1000);
+    document.getElementById('h').textContent=pad(Math.floor(s/3600));
+    document.getElementById('m').textContent=pad(Math.floor(s%3600/60));
+    document.getElementById('s').textContent=pad(s%60);
+  }
+  tick();setInterval(tick,1000);
+
+  // fireworks
+  const cv=document.getElementById('fx'),ctx=cv.getContext('2d');let parts=[];
+  function resize(){cv.width=innerWidth;cv.height=innerHeight}resize();addEventListener('resize',resize);
+  const colors=['#60a5fa','#93c5fd','#dbeafe','#ffffff','#38bdf8','#f9a8d4'];
+  function boom(x,y){
+    const c=colors[Math.floor(Math.random()*colors.length)];
+    for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,v=Math.random()*4.6+1;
+      parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c});}
+  }
+  function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(p=>p.life>0);
+    for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.life-=.012;
+      ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;
+      ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,7);ctx.fill();}
+    ctx.globalAlpha=1;requestAnimationFrame(loop);
+  }loop();
+  function celebrate(){let n=0;const iv=setInterval(()=>{
+    boom(Math.random()*innerWidth,Math.random()*innerHeight*.55+40);
+    if(++n>14)clearInterval(iv);},420);}
+  setInterval(()=>{if(Math.random()<.55)boom(Math.random()*innerWidth,Math.random()*innerHeight*.5+40)},2600);
+  setTimeout(()=>boom(innerWidth/2,innerHeight*.3),700);
+
+  // hearts button
+  document.getElementById('btn').addEventListener('click',e=>{
+    for(let i=0;i<14;i++){const h=document.createElement('div');h.className='heart';
+      h.textContent=['💙','🩵','💗','✨'][Math.floor(Math.random()*4)];
+      h.style.left=(Math.random()*92+2)+'vw';h.style.bottom='6vh';
+      h.style.fontSize=(20+Math.random()*22)+'px';
+      h.style.animationDelay=(Math.random()*.5)+'s';
+      document.body.appendChild(h);setTimeout(()=>h.remove(),4000);}
+    boom(e.clientX,e.clientY);
+  });
+  document.addEventListener('contextmenu',e=>e.preventDefault());
+</script>
+</body>
+</html>
